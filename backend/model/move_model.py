@@ -7,20 +7,16 @@ def store_move(
     move_number: int,
     player: str,
     uci: str,
-    san: str,
     fen_before: str,
-    fen_after: str,
-    top_suggestions: list | None = None
+    fen_after: str
 ):
     move_doc = {
         "game_id": ObjectId(game_id),
         "move_number": move_number,
         "player": player,
         "uci": uci,
-        "san": san,
         "fen_before": fen_before,
         "fen_after": fen_after,
-        "top_suggestions": top_suggestions or [],
         "timestamp": datetime.utcnow()
     }
     moves.insert_one(move_doc)

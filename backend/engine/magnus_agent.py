@@ -52,7 +52,7 @@ def get_legal_mask(board, move_mapper):
 # =====================================================
 
 ENGINE_DIR = os.path.dirname(__file__)
-MODEL_PATH = os.path.join(ENGINE_DIR, "magnus_master_agent.h5.h5")
+MODEL_PATH = os.path.join(ENGINE_DIR, r"magnus_master_agent.h5.h5")
 
 
 class MagnusAgent:

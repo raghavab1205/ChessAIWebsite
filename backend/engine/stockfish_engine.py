@@ -2,10 +2,7 @@ import chess
 from stockfish import Stockfish
 import os
 
-STOCKFISH_PATH = os.getenv(
-    "C:\Users\Raghava\Downloads\stockfish-windows-x86-64-avx2\stockfish\stockfish-windows-x86-64-avx2.exe",
-    "stockfish"  # works if stockfish is in PATH
-)
+STOCKFISH_PATH = r"C:\Users\Raghava\Downloads\stockfish-windows-x86-64-avx2\stockfish\stockfish-windows-x86-64-avx2.exe"
 
 class StockfishEngine:
     def __init__(self, depth: int = 15):
@@ -24,25 +21,20 @@ class StockfishEngine:
             print("❌ Stockfish unavailable:", e)
             self.available = False
 
-    def top_moves(self, board: chess.Board, n: int = 3):
-        """
-        Return top-n Stockfish moves with evaluation.
-        """
+    def suggest_from_fen(self, fen: str, n: int = 3):
         if not self.available:
             return []
 
-        try:
-            self.engine.set_fen_position(board.fen())
-            moves = self.engine.get_top_moves(n)
-        except Exception:
-            return []
+        self.engine.set_fen_position(fen)
+        moves = self.engine.get_top_moves(n)
 
         results = []
 
         for m in moves:
-            # Handle centipawn vs mate
-            if "Mate" in m:
-                score = 10.0 if m["Mate"] > 0 else -10.0
+            mate = m.get("Mate")
+
+            if mate is not None:
+                score = 10.0 if mate > 0 else -10.0
             else:
                 score = m.get("Centipawn", 0) / 100.0
 
